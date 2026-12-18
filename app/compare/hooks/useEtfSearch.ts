@@ -2,7 +2,15 @@
 
 import { useCallback, useState } from "react";
 
-export type Etf = { code: string; name: string; ma250: number; price: number; ratio: number; src: string };
+export type Etf = {
+  code: string;
+  name: string;
+  ma250: number;
+  price: number;
+  ratio: number;
+  percentile: number | null;
+  src: string;
+};
 
 /** 调用 /api/etfs（后端执行 python 脚本），维护结果列表与请求状态。 */
 export function useEtfSearch() {

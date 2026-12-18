@@ -10,7 +10,7 @@ import {
   Typography,
   type TableProps,
 } from "antd";
-import { useEtfSearch, type Etf } from "./useEtfSearch";
+import { useEtfSearch, type Etf } from "./hooks/useEtfSearch";
 
 const { Title, Text } = Typography;
 
@@ -97,6 +97,20 @@ export default function ComparePage() {
         );
       },
     },
+    {
+      title: "5年分位",
+      dataIndex: "percentile",
+      align: "right",
+      sorter: (a, b) => (a.percentile ?? -1) - (b.percentile ?? -1),
+      render: (v: number | null) =>
+        v == null ? (
+          <Text type="secondary">—</Text>
+        ) : (
+          <Text style={{ color: v >= 50 ? UP : DOWN, fontVariantNumeric: "tabular-nums" }}>
+            {v.toFixed(1)}%
+          </Text>
+        ),
+    },
   ];
 
   return (
@@ -138,7 +152,7 @@ export default function ComparePage() {
         dataSource={items}
         loading={loading}
         pagination={false}
-        scroll={{ x: 820 }}
+        scroll={{ x: 900 }}
         locale={{ emptyText: "暂无数据" }}
       />
     </>
