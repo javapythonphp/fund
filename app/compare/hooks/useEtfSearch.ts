@@ -12,7 +12,7 @@ export type Etf = {
   src: string;
 };
 
-/** 调用 /api/etfs（后端执行 python 脚本），维护结果列表与请求状态。 */
+/** 调用 /api/etfs/metrics（后端执行 python 脚本），维护结果列表与请求状态。 */
 export function useEtfSearch() {
   const [items, setItems] = useState<Etf[]>([]);
   const [loading, setLoading] = useState(false);
@@ -23,7 +23,7 @@ export function useEtfSearch() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/etfs", { cache: "no-store" });
+      const res = await fetch("/api/etfs/metrics", { cache: "no-store" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "请求失败");
       setItems(data.items ?? []);

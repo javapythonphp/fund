@@ -2,7 +2,7 @@
 
 import { type ReactNode } from "react";
 import { ConfigProvider, Layout, Menu, Typography, theme } from "antd";
-import { DashboardOutlined } from "@ant-design/icons";
+import { DashboardOutlined, LineChartOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,6 +11,7 @@ const { Text } = Typography;
 
 const NAV_ITEMS = [
   { key: "/compare", icon: <DashboardOutlined />, label: <Link href="/compare">比价看板</Link> },
+  { key: "/ratio", icon: <LineChartOutlined />, label: <Link href="/ratio">比价曲线</Link> },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
